@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 
@@ -28,13 +29,14 @@ class _budgetpageState extends State<budgetpage> {
     final screenWidth = MediaQuery.of(context).size.width;
     final screenHeight = MediaQuery.of(context).size.height;
 
+
     return Scaffold(
       backgroundColor: Colors.black,
       appBar: AppBar(
         titleSpacing: 20,
         toolbarHeight: 65,
         title: Text(
-          "My Expenses",
+          "my_expenses".tr(),
           style: TextStyle(color: Colors.white, fontSize: 24),
         ),
         backgroundColor: Colors.black,
@@ -66,9 +68,9 @@ class _budgetpageState extends State<budgetpage> {
           final docs = snapshot.data!.docs;
 
           if (docs.isEmpty) {
-            return const Center(
+            return Center(
               child: Text(
-                "No Budgets Yet",
+                "no_budgets_yet".tr(),
                 style: TextStyle(color: Colors.white70),
               ),
             );
@@ -107,7 +109,7 @@ class _budgetpageState extends State<budgetpage> {
       ),
 
       floatingActionButton: CustomButton(
-        text: "+ Add Budget",
+        text: "add_budget_button".tr(),
         width: screenWidth * 0.45,
         height: screenHeight * 0.065,
         borderRadius: screenWidth * 0.05,
@@ -121,7 +123,7 @@ class _budgetpageState extends State<budgetpage> {
 
     openCustomSheet(
       context: context,
-      title: "Add Budget",
+      title: "add_budget".tr(),
       fields: [
         CustomDropdownFormField(
           selectedCategory: selectedCategory,
@@ -159,7 +161,7 @@ class _budgetpageState extends State<budgetpage> {
 
     openCustomSheet(
       context: context,
-      title: "Edit Budget",
+      title: "edit_budget".tr(),
       fields: [
         CustomDropdownFormField(
           selectedCategory: selectedCategory,
@@ -170,12 +172,12 @@ class _budgetpageState extends State<budgetpage> {
         ),
         const SizedBox(height: 15),
         CustomTextField(
-          label: "Budget Amount",
+          label: "budget_amount".tr(),
           controller: budgetController,
           keyboardType: TextInputType.number,
         ),
       ],
-      actionText: "Update",
+      actionText: "update".tr(),
       onAction: () async {
         await budgetsRef.doc(docId).update({
           "title": selectedCategory,

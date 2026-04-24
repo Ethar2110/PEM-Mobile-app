@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:untitled4/features/Expenses/data/savings_local_datasource.dart';
@@ -31,23 +32,23 @@ class _SavingGoalspageState extends State<SavingGoalspage> {
     final screenHeight = MediaQuery.of(context).size.height;
     openCustomSheet(
       context: context,
-      title: "Edit Expense",
+      title: "edit_expense".tr(),
       fields: [
         CustomTextField(
-          label: "Goal",
+          label: "goal_label".tr(),
           isPassword: false,
           controller: goalController,
         ),
         SizedBox(height: screenHeight * 0.015),
         CustomTextField(
-          label: "Amount",
+          label: "amount_label".tr(),
           isPassword: false,
           controller: amountController,
           keyboardType: TextInputType.phone,
         ),
         SizedBox(height: screenHeight * 0.015),
         CustomTextField(
-          label: "Target Date",
+          label: "date_label".tr(),
           controller: targetDate,
           onTap: () async {
             final pickedDate = await showDatePicker(
@@ -95,23 +96,23 @@ class _SavingGoalspageState extends State<SavingGoalspage> {
 
     openCustomSheet(
       context: context,
-      title: "Add Expense",
+      title: "add_expense".tr(),
       fields: [
         CustomTextField(
-          label: "Goal",
+          label: "goal_label".tr(),
           isPassword: false,
           controller: goalController,
         ),
         SizedBox(height: screenHeight * 0.015),
         CustomTextField(
-          label: "Amount",
+          label: "amount_label".tr(),
           isPassword: false,
           controller: amountController,
           keyboardType: TextInputType.phone,
         ),
         SizedBox(height: screenHeight * 0.015),
         CustomTextField(
-          label: "Date",
+          label: "date_label".tr(),
           controller: targetDate,
           onTap: () async {
             final pickedDate = await showDatePicker(
@@ -143,11 +144,12 @@ class _SavingGoalspageState extends State<SavingGoalspage> {
           },
         ),
       ],
-      actionText: "Save",
+      actionText: "save_button".tr(),
       // onAction: _saveExpense,
       onAction: () {
         Navigator.of(context).pop();
       },
+
     );
   }
 
@@ -162,7 +164,7 @@ class _SavingGoalspageState extends State<SavingGoalspage> {
         titleSpacing: screenWidth * 0.05,
         toolbarHeight: screenHeight * 0.08,
         title: Text(
-          "Saving Goals",
+          "saving_goals".tr(),
           style: TextStyle(color: Colors.white, fontSize: screenWidth * 0.06),
         ),
         backgroundColor: Colors.black,
@@ -179,7 +181,7 @@ class _SavingGoalspageState extends State<SavingGoalspage> {
         padding: EdgeInsets.all(screenWidth * 0.04),
         child: Column(
           children: [
-            SummaryCard(title: "Total Saved", value: "\$110.56"),
+            SummaryCard(title: "total_saved".tr(), value: "\$110.56"),
             SizedBox(height: screenHeight * 0.02),
             Expanded(
               child: ListView.builder(
@@ -216,7 +218,7 @@ class _SavingGoalspageState extends State<SavingGoalspage> {
           bottom: screenHeight * 0.0,
         ),
         child: CustomButton(
-          text: "+ Add Goal",
+          text: "add_goal_icon".tr(),
           width: screenWidth * 0.45,
           height: screenHeight * 0.065,
           onPressed: _openAddGoalSheet,

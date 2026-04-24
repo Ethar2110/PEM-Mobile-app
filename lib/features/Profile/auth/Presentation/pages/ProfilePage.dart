@@ -143,15 +143,15 @@ class _ProfilePageState extends State<Profilepage> {
                       vertical: height * 0.015,
                     ),
                   ),
-                  child: const Text(
-                    "Edit Profile",
+                  child: Text(
+                    "edit_profile_button".tr(),
                     style: TextStyle(color: Colors.white),
                   ),
                 ),
                 SizedBox(height: height * 0.03),
-                _buildSectionTitle("Preferences"),
+                _buildSectionTitle("preferences_section".tr()),
 
-                _buildSwitchRow(Icons.language, "Change language".tr(), pushNotification,
+                _buildSwitchRow(Icons.language, "change_language".tr(), pushNotification,
                         (value) {
                       setState(() {
                         pushNotification = value;
@@ -161,9 +161,10 @@ class _ProfilePageState extends State<Profilepage> {
                           context.setLocale(const Locale('en'));
                         }
                       });
+
                     }),
                 SizedBox(height: height * 0.03),
-                _buildSwitchRow(Icons.brightness_6, "White theme", whiteTheme,
+                _buildSwitchRow(Icons.brightness_6, "white_theme".tr(), whiteTheme,
                         (value) {
                       setState(() {
                         whiteTheme = value;
@@ -175,7 +176,7 @@ class _ProfilePageState extends State<Profilepage> {
                   builder: (context, state) {
                     return _buildSwitchRow(
                       Icons.fingerprint,
-                      "Fingerprint login",
+                      "fingerprint_login".tr(),
                       state.enabled,
                           (value) async {
                             final uid = FirebaseAuth.instance.currentUser?.uid;
@@ -190,7 +191,7 @@ class _ProfilePageState extends State<Profilepage> {
                 SizedBox(height: height * 0.03),
 
 
-                _buildLogoutRow(Icons.logout, "Logout", ),
+                _buildLogoutRow(Icons.logout, "logout".tr(), ),
 
 
               ],
@@ -225,20 +226,20 @@ class _ProfilePageState extends State<Profilepage> {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            const Text(
-              "Edit Profile",
+             Text(
+              "edit_profile_button".tr(),
               style: TextStyle(
                 fontSize: 18,
                 color: Colors.green,
                 fontWeight: FontWeight.bold,
               ),
             ),
-            const SizedBox(height: 16),
+            SizedBox(height: 16),
 
             TextField(
               controller: nameController,
               decoration: InputDecoration(
-                labelText: "Username",
+                labelText: "username_label".tr(),
                 border: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(10),
                 ),
@@ -249,7 +250,7 @@ class _ProfilePageState extends State<Profilepage> {
             TextField(
               controller: emailController,
               decoration: InputDecoration(
-                labelText: "Email",
+                labelText: "email_label".tr(),
                 border: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(10),
                 ),
@@ -260,7 +261,7 @@ class _ProfilePageState extends State<Profilepage> {
             TextField(
               controller: phoneController,
               decoration: InputDecoration(
-                labelText: "Phone",
+                labelText: "phone_label".tr(),
                 border: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(10),
                 ),
@@ -296,9 +297,9 @@ class _ProfilePageState extends State<Profilepage> {
                 ),
                 padding: const EdgeInsets.symmetric(horizontal: 50, vertical: 12),
               ),
-              child: const Text("Save Changes"),
+              child: Text("save_changes".tr()),
             ),
-            const SizedBox(height: 16),
+             SizedBox(height: 16),
           ],
         ),
       ),

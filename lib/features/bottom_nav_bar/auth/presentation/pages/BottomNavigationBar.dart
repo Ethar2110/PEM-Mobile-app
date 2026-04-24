@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:untitled4/features/Budget/presentation/pages/budgetpage.dart';
 import 'package:untitled4/features/Expenses/presentation/pages/expensesPage.dart';
@@ -39,26 +40,27 @@ class _BottomNavBarState extends State<BottomNavBar> {
         backgroundColor: Colors.black,
         selectedItemColor: Colors.green,
         unselectedItemColor: Colors.white,
-        items: const [
+        items: [
           BottomNavigationBarItem(
             icon: Icon(Icons.home),
-            label: "Home",
+            label: "home".tr(),
+
           ),
           BottomNavigationBarItem(
             icon: Icon(Icons.attach_money),
-            label: "Income",
+            label: "income".tr(),
           ),
           BottomNavigationBarItem(
             icon: Icon(Icons.money_off),
-            label: "Expenses",
+            label: "expenses".tr(),
           ),
           BottomNavigationBarItem(
             icon: Icon(Icons.savings),
-            label: "Savings",
+            label: "savings".tr(),
           ),
           BottomNavigationBarItem(
             icon: Icon(Icons.pie_chart),
-            label: "Budget",
+            label: "budget".tr(),
           ),
         ],
       ),

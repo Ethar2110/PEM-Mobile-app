@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:intl/intl.dart';
@@ -45,6 +46,7 @@ class _IncomePageState extends State<incomePage> {
     }
   }
 
+
   void _openIncomeFormSheet({String? docId, String? oldTitle, String? oldPrice, String? oldDate}) {
     if (docId != null) {
       _sourceNameController.text = oldTitle ?? "";
@@ -60,23 +62,23 @@ class _IncomePageState extends State<incomePage> {
 
     openCustomSheet(
       context: context,
-      title: docId == null ? "Add New Income" : "Edit Income",
+      title: docId == null ? "add_new_income".tr() : "edit_income".tr(),
       fields: [
         CustomTextField(
-          label: "Source Name",
+          label: "source_name".tr(),
           controller: _sourceNameController,
           isPassword: false,
         ),
         SizedBox(height: screenHeight * 0.015),
         CustomTextField(
-          label: "Amount",
+          label: "amount".tr(),
           controller: _amountController,
           isPassword: false,
           keyboardType: TextInputType.number,
         ),
         SizedBox(height: screenHeight * 0.015),
         CustomTextField(
-          label: "Date",
+          label: "date".tr(),
           controller: _dateController,
           isPassword: false,
           onTap: () async {
@@ -105,7 +107,7 @@ class _IncomePageState extends State<incomePage> {
           },
         ),
       ],
-      actionText: docId == null ? "Save" : "Update",
+      actionText: docId == null ? "save".tr() : "update".tr(),
       onAction: () => _saveOrUpdateIncome(docId: docId),
     );
   }
@@ -118,14 +120,14 @@ class _IncomePageState extends State<incomePage> {
     return Scaffold(
       backgroundColor: Colors.black,
       appBar: AppBar(
-        title: const Text("Income", style: TextStyle(color: Colors.white, fontSize: 24)),
+        title: Text("income".tr(), style: TextStyle(color: Colors.white, fontSize: 24)),
         backgroundColor: Colors.black,
         elevation: 0,
       ),
       body: StreamBuilder<QuerySnapshot>(
         stream: incomeRef.orderBy('timestamp', descending: true).snapshots(),
         builder: (context, snapshot) {
-          if (snapshot.hasError) return const Center(child: Text("Error loading data", style: TextStyle(color: Colors.white)));
+          if (snapshot.hasError) return  Center(child: Text("error_loading_data".tr(), style: TextStyle(color: Colors.white)));
           if (snapshot.connectionState == ConnectionState.waiting) return const Center(child: CircularProgressIndicator(color: Color(0xFF00E676)));
 
           var docs = snapshot.data!.docs;
@@ -140,11 +142,11 @@ class _IncomePageState extends State<incomePage> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 SummaryCard(
-                  title: "Total Income this month",
+                  title: "total_income".tr(),
                   value: "\$ ${NumberFormat('#,###').format(total)}",
                 ),
                 SizedBox(height: screenHeight * 0.02),
-                const Text("Income Sources", style: TextStyle(color: Colors.white, fontSize: 18, fontWeight: FontWeight.bold)),
+                Text("income_sources".tr(), style: TextStyle(color: Colors.white, fontSize: 18, fontWeight: FontWeight.bold)),
                 SizedBox(height: screenHeight * 0.02),
                 Expanded(
                   child: ListView.builder(
@@ -179,7 +181,7 @@ class _IncomePageState extends State<incomePage> {
       floatingActionButton: Padding(
         padding: EdgeInsets.only(bottom: screenHeight * 0.01),
         child: CustomButton(
-          text: "+ Add Income",
+          text: "add_income".tr(),
           width: screenWidth * 0.45,
           height: screenHeight * 0.065,
           onPressed: () => _openIncomeFormSheet(),

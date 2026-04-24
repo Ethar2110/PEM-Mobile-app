@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../../core/utils/Custom_bottom_sheet.dart';
@@ -59,7 +60,7 @@ class _expensespageState extends State<expensespage> {
     final screenHeight = MediaQuery.of(context).size.height;
     openCustomSheet(
       context: context,
-      title: "Edit Expense",
+      title: "edit_expense".tr(),
           fields: [
             CustomDropdownFormField(
               selectedCategory: selectedCategory,
@@ -73,20 +74,20 @@ class _expensespageState extends State<expensespage> {
             ),
             SizedBox(height: screenHeight * 0.015),
             CustomTextField(
-              label: "Details",
+              label: "details_label".tr(),
               isPassword: false,
               controller: detailsController,
             ),
             SizedBox(height: screenHeight * 0.015),
             CustomTextField(
-              label: "Amount",
+              label: "amount_label".tr(),
               isPassword: false,
               controller: amountController,
               keyboardType: TextInputType.phone,
             ),
             SizedBox(height: screenHeight * 0.015),
             CustomTextField(
-              label: "Date",
+              label: "date_label".tr(),
               controller: ExpenseDate,
               onTap: () async {
                 final pickedDate = await showDatePicker(
@@ -118,7 +119,7 @@ class _expensespageState extends State<expensespage> {
               },
             )
           ],
-          actionText: "Save",
+          actionText: "save_button".tr(),
           onAction: () {
             Navigator.of(context).pop();
           },
@@ -135,7 +136,7 @@ class _expensespageState extends State<expensespage> {
 
     openCustomSheet(
       context: context,
-      title: "Add Expense",
+      title: "add_expense".tr(),
           fields: [
             CustomDropdownFormField(
               selectedCategory: selectedCategory,
@@ -149,20 +150,20 @@ class _expensespageState extends State<expensespage> {
             ),
             SizedBox(height: screenHeight * 0.015),
             CustomTextField(
-              label: "Details",
+              label: "details_label".tr(),
               isPassword: false,
               controller: detailsController,
             ),
             SizedBox(height: screenHeight * 0.015),
             CustomTextField(
-              label: "Amount",
+              label: "amount_label".tr(),
               isPassword: false,
               controller: amountController,
               keyboardType: TextInputType.phone,
             ),
             SizedBox(height: screenHeight * 0.015),
             CustomTextField(
-              label: "Date",
+              label: "date_label".tr(),
               controller: ExpenseDate,
               onTap: () async {
                 final pickedDate = await showDatePicker(
@@ -194,13 +195,15 @@ class _expensespageState extends State<expensespage> {
               },
             )
           ],
-          actionText: "Save",
+          actionText: "save_button".tr(),
           // onAction: _saveExpense,
           onAction: () {
             Navigator.of(context).pop();
           },
         );
   }
+
+
 
   @override
   Widget build(BuildContext context) {
@@ -213,7 +216,7 @@ class _expensespageState extends State<expensespage> {
         titleSpacing: screenWidth * 0.05,
         toolbarHeight: screenHeight * 0.08,
         title: Text(
-          "My Expenses",
+          "my_expenses".tr(),
           style: TextStyle(color: Colors.white, fontSize: screenWidth * 0.06),
         ),
         backgroundColor: Colors.black,
@@ -231,14 +234,14 @@ class _expensespageState extends State<expensespage> {
         child: Column(
           children: [
             SummaryCard(
-              title: "Total Spent this month",
+              title: "total_spent_month".tr(),
               value: "110.56",
             ),
             SizedBox(height: screenHeight * 0.02),
             Align(
               alignment: Alignment.centerLeft,
               child: Text(
-                "Recent Transactions",
+                "recent_transactions".tr(),
                 style: TextStyle(
                   fontWeight: FontWeight.bold,
                   fontSize: screenWidth * 0.05,
@@ -279,7 +282,7 @@ class _expensespageState extends State<expensespage> {
           bottom: screenHeight * 0.0,
         ),
         child: CustomButton(
-          text: "+ Add Expense",
+          text: "add_expense_button".tr(),
           width: screenWidth * 0.45,
           height: screenHeight * 0.065,
           onPressed: _openAddExpenseSheet,
