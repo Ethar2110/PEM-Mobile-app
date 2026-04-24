@@ -162,6 +162,7 @@ class _ProfilePageState extends State<Profilepage> {
                         }
                       });
 
+
                     }),
                 SizedBox(height: height * 0.03),
                 _buildSwitchRow(Icons.brightness_6, "white_theme".tr(), whiteTheme,

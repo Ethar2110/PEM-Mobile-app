@@ -35,6 +35,7 @@ class _BottomNavBarState extends State<BottomNavBar> {
           setState(() {
             currentIndex = index;
           });
+
         },
         type: BottomNavigationBarType.fixed,
         backgroundColor: Colors.black,

@@ -54,6 +54,8 @@ class _HomePageState extends State<HomePage> {
 
         ],
       ),
+
+
       body: SingleChildScrollView(
         padding: EdgeInsets.all(screenWidth * 0.04),
         child: Column(
